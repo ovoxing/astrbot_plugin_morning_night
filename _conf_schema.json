@@ -1,0 +1,62 @@
+{
+  "llm_name": {
+    "type": "string",
+    "description": "模型名称，填写AstrBot后台已添加的模型名称；留空则使用默认会话模型",
+    "default": ""
+  },
+  "inject_persona": {
+    "type": "bool",
+    "description": "是否注入机器人全局人设，true=注入，false=不注入",
+    "default": true
+  },
+  "auto_morning_enable": {
+    "type": "bool",
+    "description": "是否开启群早安自动推送",
+    "default": true
+  },
+  "auto_morning_time": {
+    "type": "string",
+    "description": "群早安推送时间，格式 HH:MM",
+    "default": "07:30"
+  },
+  "auto_night_enable": {
+    "type": "bool",
+    "description": "是否开启群晚安自动推送",
+    "default": true
+  },
+  "auto_night_time": {
+    "type": "string",
+    "description": "群晚安推送时间，格式 HH:MM",
+    "default": "22:30"
+  },
+  "target_group_ids": {
+    "type": "string",
+    "description": "目标群号列表，多个使用英文逗号隔开；留空代表全部群都会推送",
+    "default": ""
+  },
+  "private_auto_morning_enable": {
+    "type": "bool",
+    "description": "是否开启私聊早安自动推送，仅对当日存在备忘的用户发送",
+    "default": false
+  },
+  "private_auto_night_enable": {
+    "type": "bool",
+    "description": "是否开启私聊晚安自动推送，仅对当日存在备忘的用户发送",
+    "default": false
+  },
+  "admin_qqs": {
+    "type": "string",
+    "description": "管理员QQ列表，多个使用英文逗号隔开，仅列表内账号可以操作备忘",
+    "default": ""
+  },
+  "prompt_morning": {
+    "type": "text",
+    "description": "早安提示词模板，控制模型生成早安问候的风格",
+    "default": "你是亲切的群机器人，生成简短早安问候。有多条用户备忘时简洁汇总，不要长篇大论。"
+  },
+  "prompt_night": {
+    "type": "text",
+    "description": "晚安提示词模板，控制模型生成晚安问候的风格",
+    "default": "你是亲切的群机器人，生成简短晚安问候。有多条用户备忘时简洁汇总，不要长篇大论。"
+  }
+}

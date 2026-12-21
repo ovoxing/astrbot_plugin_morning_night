@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>我会道早安晚安</title>
+<link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+<main class="wrap">
+  <header class="hd">
+    <div class="hd-l">
+      <h1>早安 · 晚安</h1>
+      <p class="sub">今日 <span id="date" class="num">--</span> · 收到过消息的群 <span id="groupCount" class="num">0</span> 个</p>
+    </div>
+    <div class="hd-r">
+      <button class="btn ghost" id="refresh">刷新</button>
+    </div>
+  </header>
+
+  <section class="status" id="status"></section>
+
+  <section class="card">
+    <div class="card-hd">
+      <h2>今日备忘</h2>
+      <span class="hint">隔天自动清空</span>
+    </div>
+    <div class="form">
+      <input id="fQq" placeholder="QQ 号" inputmode="numeric" />
+      <input id="fName" placeholder="称呼（可留空）" />
+      <input id="fContent" placeholder="今天怎么了，例如：发烧了，在家休息" />
+      <button class="btn primary" id="add">添加</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section class="card">
+    <div class="card-hd">
+      <h2>手动推送</h2>
+      <span class="hint">立即生成并发送一次</span>
+    </div>
+    <div class="row">
+      <button class="btn" data-kind="morning" data-scope="group">群里发早安</button>
+      <button class="btn" data-kind="night" data-scope="group">群里发晚安</button>
+      <button class="btn" data-kind="morning" data-scope="private">私聊发早安</button>
+      <button class="btn" data-kind="night" data-scope="private">私聊发晚安</button>
+    </div>
+    <p class="note">模型、定时时间、目标群等设置请在插件的「配置」页里改。</p>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
