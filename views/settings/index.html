@@ -11,7 +11,7 @@
   <header class="hd">
     <div class="hd-l">
       <h1>早安 · 晚安</h1>
-      <p class="sub">今日 <span id="date" class="num">--</span> · 收到过消息的群 <span id="groupCount" class="num">0</span> 个</p>
+      <p class="sub">今日 <span id="date" class="num">--</span> · 群 <span id="groupCount" class="num">0</span> · 消息 <span id="msgCount" class="num">0</span> · 记忆 <span id="memCount" class="num">0</span></p>
     </div>
     <div class="hd-r">
       <button class="btn ghost" id="refresh">刷新</button>
@@ -20,32 +20,86 @@
 
   <section class="status" id="status"></section>
 
-  <section class="card">
-    <div class="card-hd">
-      <h2>今日备忘</h2>
-      <span class="hint">隔天自动清空</span>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="memos">今日备忘</button>
+    <button class="tab" data-tab="chats">群聊上下文</button>
+    <button class="tab" data-tab="users">用户记忆</button>
+    <button class="tab" data-tab="push">手动推送</button>
+  </nav>
+
+  <section class="panel active" id="panel-memos">
+    <div class="card">
+      <div class="card-hd">
+        <h2>今日备忘</h2>
+        <span class="hint">隔天自动清空 · 会同时写入长期记忆</span>
+      </div>
+      <div class="form">
+        <select id="fScope" title="作用域"></select>
+        <input id="fQq" placeholder="QQ 号" inputmode="numeric" />
+        <input id="fName" placeholder="称呼（可留空）" />
+        <input id="fContent" placeholder="今天怎么了，例如：发烧了，在家休息" />
+        <button class="btn primary" id="add">添加</button>
+      </div>
+      <ul class="list" id="memoList"></ul>
     </div>
-    <div class="form">
-      <input id="fQq" placeholder="QQ 号" inputmode="numeric" />
-      <input id="fName" placeholder="称呼（可留空）" />
-      <input id="fContent" placeholder="今天怎么了，例如：发烧了，在家休息" />
-      <button class="btn primary" id="add">添加</button>
-    </div>
-    <ul class="list" id="list"></ul>
   </section>
 
-  <section class="card">
-    <div class="card-hd">
-      <h2>手动推送</h2>
-      <span class="hint">立即生成并发送一次</span>
+  <section class="panel" id="panel-chats">
+    <div class="card">
+      <div class="card-hd">
+        <h2>会话选择</h2>
+        <span class="hint">每个群独立上下文，互不串台</span>
+      </div>
+      <div class="chat-bar">
+        <select id="chatSelect"></select>
+        <div class="row" id="chatActions"></div>
+      </div>
+      <p class="hint" id="chatMeta"></p>
     </div>
-    <div class="row">
-      <button class="btn" data-kind="morning" data-scope="group">群里发早安</button>
-      <button class="btn" data-kind="night" data-scope="group">群里发晚安</button>
-      <button class="btn" data-kind="morning" data-scope="private">私聊发早安</button>
-      <button class="btn" data-kind="night" data-scope="private">私聊发晚安</button>
+    <div class="cols">
+      <div class="card">
+        <div class="card-hd">
+          <h2>最近聊天</h2>
+          <span class="hint" id="msgHint">--</span>
+        </div>
+        <div class="msgs" id="msgList"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd">
+          <h2>成员与记忆</h2>
+          <span class="hint" id="memberHint">--</span>
+        </div>
+        <div class="members" id="memberList"></div>
+      </div>
     </div>
-    <p class="note">模型、定时时间、目标群等设置请在插件的「配置」页里改。</p>
+  </section>
+
+  <section class="panel" id="panel-users">
+    <div class="card">
+      <div class="card-hd">
+        <h2>全部用户记忆</h2>
+        <span class="hint" id="userHint">--</span>
+      </div>
+      <input id="userSearch" class="search" placeholder="搜索昵称、QQ、群号或记忆内容" />
+      <p class="note">记忆按会话隔离：A 群记住的事不会带到 B 群；全局备忘只给管理员手动添加。</p>
+      <div class="users" id="userList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-push">
+    <div class="card">
+      <div class="card-hd">
+        <h2>手动推送</h2>
+        <span class="hint">立即生成并发送一次，每个群独立生成</span>
+      </div>
+      <div class="row">
+        <button class="btn" data-kind="morning" data-scope="group">所有群发早安</button>
+        <button class="btn" data-kind="night" data-scope="group">所有群发晚安</button>
+        <button class="btn" data-kind="morning" data-scope="private">私聊发早安</button>
+        <button class="btn" data-kind="night" data-scope="private">私聊发晚安</button>
+      </div>
+      <p class="note">模型、定时时间、目标群、上下文条数等设置请在插件的「配置」页里改。单个群的推送可以在「群聊上下文」页选择群后发送。</p>
+    </div>
   </section>
 
   <div class="toast" id="toast"></div>

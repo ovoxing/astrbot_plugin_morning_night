@@ -1,7 +1,7 @@
 name: astrbot_plugin_morning_night
 display_name: 我会道早安晚安
 desc: 支持定时群/私聊早安晚安问候，记录用户当日聊天状态，调用模型生成个性化简短问候。本插件完全由 AI 生成。
-version: 1.0.2
+version: 1.1.0
 author: 邢
 logo: logo.png
 repo: https://github.com/ovoxing/astrbot_plugin_morning_night
